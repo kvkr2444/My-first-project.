@@ -1,0 +1,360 @@
+/* New Color Palette */
+:root {
+    --primary-bg: #EAF2E3; /* Soft Green */
+    --primary-text: #2F4F4F; /* Dark Slate Gray */
+    --accent-color: #DAA520; /* Goldenrod */
+    --button-hover: #556B2F; /* Dark Olive Green */
+    --card-bg: #FFFFFF; /* White */
+    --success-bg: #D4EDDA; /* Light Green */
+    --success-border: #C3E6CB;
+}
+
+/* General body and container styles */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--primary-text);
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100vw;
+    min-height: 100vh; /* Use min-height to allow content to expand */
+    display: none; /* Hidden by default */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+    overflow-y: auto; /* Allow vertical scrolling on the container itself */
+}
+
+.container.active {
+    display: flex; /* Show active interface */
+}
+
+.content {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border: 2px solid var(--accent-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    width: 90%;
+    height: auto; /* Let the height be determined by its content */
+    min-height: 500px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Headings and titles */
+h1, h2 {
+    color: var(--primary-text);
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Animation for Interface 1 Heading */
+#interface-1 h1 {
+    transform: translateX(-100vw);
+    transition: transform 1.5s ease-out;
+}
+#interface-1.active h1 {
+    transform: translateX(0);
+}
+
+.highlight {
+    font-weight: bold;
+    color: var(--accent-color);
+}
+
+/* Button styles (re-usable) */
+.btn {
+    padding: 12px 24px;
+    border: 2px solid var(--primary-text);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 10px auto;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    color: var(--primary-text);
+    background-color: var(--card-bg);
+    display: block;
+    width: fit-content;
+}
+
+.btn:hover {
+    background-color: var(--button-hover);
+    color: var(--card-bg);
+    border-color: var(--button-hover);
+}
+
+.btn.cta {
+    background-color: var(--accent-color);
+    color: var(--primary-text);
+    border: 2px solid var(--accent-color);
+}
+
+.btn.cta:hover {
+    background-color: var(--button-hover);
+    color: var(--card-bg);
+    border-color: var(--button-hover);
+}
+
+.btn-gold {
+    background-color: var(--accent-color);
+    color: var(--primary-text);
+    border: 2px solid var(--accent-color);
+}
+
+.btn-gold:hover {
+    background-color: var(--button-hover);
+    color: var(--card-bg);
+    border-color: var(--button-hover);
+}
+
+.form-container {
+    display: none;
+    flex-direction: column;
+    margin-top: 20px;
+    text-align: left;
+    transition: max-height 0.5s ease-out;
+    max-height: 0;
+    overflow: hidden;
+}
+
+.form-container.active {
+    display: flex;
+    max-height: 500px;
+}
+
+.form-container label {
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: var(--primary-text);
+}
+
+.form-container input {
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: var(--primary-bg);
+}
+
+.or-text {
+    text-align: center;
+    margin: 15px 0;
+    font-weight: bold;
+    color: var(--primary-text);
+}
+
+/* Interface 3 specific styles */
+.location-input-container {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    align-items: center;
+    width: 100%;
+}
+
+.location-input-container select,
+.location-input-container input {
+    padding: 12px;
+    margin-top: 15px;
+    border: 2px solid var(--accent-color);
+    border-radius: 6px;
+    width: 80%;
+    max-width: 400px;
+    font-size: 16px;
+    background-color: var(--primary-bg);
+    box-sizing: border-box;
+}
+
+/* Center the submit button in Interface 3 */
+.location-input-container .btn {
+    margin: 20px auto 0;
+}
+
+/* Interface 5 and 9 form styling */
+.interface-5 form, .interface-9 form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+.interface-5 label, .interface-9 label {
+    margin-bottom: 15px;
+    font-weight: bold;
+    display: block;
+}
+.interface-5 input, .interface-5 textarea, .interface-9 input, .interface-9 textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    box-sizing: border-box;
+    border: 1px solid var(--accent-color);
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: var(--primary-bg);
+}
+.interface-5 textarea, .interface-9 textarea {
+    resize: vertical;
+}
+
+/* Interface 6 styles */
+.job-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+}
+.job-item {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+    border: 2px solid var(--accent-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    flex: 1 1 200px; /* Make items flexible */
+}
+.job-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Interface 7 styles */
+.suggestions {
+    background-color: var(--primary-bg);
+    border: 1px dashed var(--button-hover);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+.options span {
+    display: inline-block;
+    background-color: #ddd;
+    padding: 8px 15px;
+    border-radius: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.options span.selected {
+    background-color: var(--button-hover);
+    color: var(--card-bg);
+}
+.expected-salary {
+    font-style: italic;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* Interface 8 styles */
+.side-heading {
+    text-align: left;
+    margin: 0;
+    padding: 0;
+}
+
+.social-actions {
+    display: flex;
+    justify-content: space-around;
+    margin-top: auto;
+    flex-wrap: wrap;
+    padding-top: 20px;
+}
+.social-btn {
+    background-color: var(--card-bg);
+    border: 2px solid var(--accent-color);
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 90px;
+    margin: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.social-btn img {
+    width: 35px;
+    height: 35px;
+    margin-bottom: 5px;
+}
+.social-btn:hover {
+    background-color: var(--primary-bg);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.message-box {
+    background-color: var(--success-bg);
+    border: 2px solid var(--success-border);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+.message-box p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+}
+.message-box p:first-child {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--button-hover);
+}
+
+.center-btn {
+    display: block;
+    margin: 20px auto;
+    width: fit-content;
+}
+
+/* Media Queries for better mobile experience */
+@media (max-width: 768px) {
+    .content {
+        padding: 20px;
+        min-height: auto;
+    }
+
+    .btn, .social-btn, .options span {
+        font-size: 14px;
+        padding: 10px 20px;
+    }
+
+    .social-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-btn {
+        width: 80%;
+        max-width: 250px;
+        height: auto;
+    }
+}

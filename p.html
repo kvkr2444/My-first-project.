@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUE JOB Website</title>
+    <style>
+        /* New Color Palette */
+        :root {
+            --primary-bg: #EAF2E3; /* Soft Green */
+            --primary-text: #2F4F4F; /* Dark Slate Gray */
+            --accent-color: #DAA520; /* Goldenrod */
+            --button-hover: #556B2F; /* Dark Olive Green */
+            --card-bg: #FFFFFF; /* White */
+            --success-bg: #D4EDDA; /* Light Green */
+            --success-border: #C3E6CB;
+        }
+
+        /* General body and container styles */
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--primary-text);
+        }
+
+        .container {
+            width: 100vw;
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+            position: relative;
+        }
+        
+        .container.active {
+            display: flex;
+            height: auto;
+        }
+
+        .content {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border: 2px solid var(--accent-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 90%;
+            height: auto;
+            min-height: 500px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        /* Headings and titles */
+        h1, h2 {
+            color: var(--primary-text);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Animation for Interface 1 Heading */
+        #interface-1 h1 {
+            transform: translateX(-100vw);
+            transition: transform 1.5s ease-out;
+        }
+        #interface-1.active h1 {
+            transform: translateX(0);
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        /* Button styles (re-usable) */
+        .btn {
+            padding: 12px 24px;
+            border: 2px solid var(--primary-text);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px auto;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+            color: var(--primary-text);
+            background-color: var(--card-bg);
+            display: block;
+            width: fit-content;
+        }
+
+        .btn:hover {
+            background-color: var(--button-hover);
+            color: var(--card-bg);
+            border-color: var(--button-hover);
+        }
+
+        .btn.cta {
+            background-color: var(--accent-color);
+            color: var(--primary-text);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn.cta:hover {
+            background-color: var(--button-hover);
+            color: var(--card-bg);
+            border-color: var(--button-hover);
+        }
+
+        .btn-gold {
+            background-color: var(--accent-color);
+            color: var(--primary-text);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--button-hover);
+            color: var(--card-bg);
+            border-color: var(--button-hover);
+        }
+
+        .form-container {
+            display: none;
+            flex-direction: column;
+            margin-top: 20px;
+            text-align: left;
+            transition: max-height 0.5s ease-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+
+        .form-container.active {
+            display: flex;
+            max-height: 500px;
+        }
+
+        .form-container label {
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--primary-text);
+        }
+
+        .form-container input {
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid var(--accent-color);
+            border-radius: 6px;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: var(--primary-bg);
+        }
+
+        .or-text {
+            text-align: center;
+            margin: 15px 0;
+            font-weight: bold;
+            color: var(--primary-text);
+        }
+
+        /* Interface 3 specific styles */
+        .location-input-container {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .location-input-container select,
+        .location-input-container input {
+            padding: 12px;
+            margin-top: 15px;
+            border: 2px solid var(--accent-color);
+            border-radius: 6px;
+            width: 80%;
+            max-width: 400px;
+            font-size: 16px;
+            background-color: var(--primary-bg);
+            box-sizing: border-box;
+        }
+
+        /* Center the submit button in Interface 3 */
+        .location-input-container .btn {
+            margin: 20px auto 0;
+        }
+
+        /* Interface 5 and 9 form styling */
+        .interface-5 form, .interface-9 form {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+        .interface-5 label, .interface-9 label {
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: block;
+        }
+        .interface-5 input, .interface-5 textarea, .interface-9 input, .interface-9 textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border: 1px solid var(--accent-color);
+            border-radius: 6px;
+            font-size: 14px;
+            background-color: var(--primary-bg);
+        }
+        .interface-5 textarea, .interface-9 textarea {
+            resize: vertical;
+        }
+
+        /* Interface 6 styles */
+        .job-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            width: 100%;
+        }
+        .job-item {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+            border: 2px solid var(--accent-color);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            flex: 1 1 200px;
+        }
+        .job-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Interface 7 styles */
+        .suggestions {
+            background-color: var(--primary-bg);
+            border: 1px dashed var(--button-hover);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .options span {
+            display: inline-block;
+            background-color: #ddd;
+            padding: 8px 15px;
+            border-radius: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        .options span.selected {
+            background-color: var(--button-hover);
+            color: var(--card-bg);
+        }
+        .expected-salary {
+            font-style: italic;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        /* Interface 8 styles */
+        .side-heading {
+            text-align: left;
+            margin: 0;
+            padding: 0;
+        }
+
+        .social-actions {
+            display: flex;
+            justify-content: space-around;
+            margin-top: auto;
+            flex-wrap: wrap;
+            padding-top: 20px;
+        }
+        .social-btn {
+            background-color: var(--card-bg);
+            border: 2px solid var(--accent-color);
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            height: 90px;
+            margin: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .social-btn img {
+            width: 35px;
+            height: 35px;
+            margin-bottom: 5px;
+        }
+        .social-btn:hover {
+            background-color: var(--primary-bg);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .message-box {
+            background-color: var(--success-bg);
+            border: 2px solid var(--success-border);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        .message-box p {
+            margin: 0;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        .message-box p:first-child {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--button-hover);
+        }
+
+        .center-btn {
+            display: block;
+            margin: 20px auto;
+            width: fit-content;
+        }
+
+        /* Media Queries for better mobile experience */
+        @media (max-width: 768px) {
+            .content {
+                padding: 20px;
+                min-height: auto;
+            }
+
+            .btn, .social-btn, .options span {
+                font-size: 14px;
+                padding: 10px 20px;
+            }
+
+            .social-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .social-btn {
+                width: 80%;
+                max-width: 250px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div id="interface-1" class="container active">
+        <div class="content">
+            <h1>Welcome TO <span class="highlight">"True Job"</span></h1>
+        </div>
+    </div>
+
+    <div id="interface-2" class="container">
+        <div class="content">
+            <h1>True jobs</h1>
+            <button id="signup-btn" class="btn" onclick="toggleForm('signup-form')">Sign up</button>
+            <div id="signup-form" class="form-container">
+                <form onsubmit="event.preventDefault(); goToInterface(2, 3);">
+                    <label>New Name<br>: <input type="text" required></label><br>
+                    <label>Phone No<br>: <input type="tel" required></label><br>
+                    <label>Email<br>: <input type="email" required></label><br>
+                    <label>Create Password: <input type="password" required></label><br>
+                    <label>Re-entry Password: <input type="password" required></label>
+                    <button class="btn">Submit</button>
+                </form>
+            </div>
+            <button id="signin-btn" class="btn" onclick="toggleForm('signin-form')">Sign in</button>
+            <div id="signin-form" class="form-container">
+                <form onsubmit="event.preventDefault(); goToInterface(2, 3);">
+                    <label>Email or Phone number: <input type="text" required pattern="(^\S+@\S+\.\S+$)|(^\d{10}$)" title="Enter a valid email or 10-digit phone number"></label>
+                    <button class="btn">Submit</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="interface-3" class="container">
+        <div class="content">
+            <h2>Select location:</h2>
+            <button class="btn" onclick="getCurrentLocation()">
+                <img src="https://static.vecteezy.com/system/resources/thumbnails/008/143/286/small_2x/pin-icon-map-sign-location-sign-map-pointer-symbol-navigation-icon-vector.jpg" width="20" height="20" alt="Location Icon">
+                Current location
+            </button>
+            <p class="or-text">( OR )</p>
+            <div class="location-input-container">
+                <label for="state-select">Select State:</label>
+                <select id="state-select" class="btn-gold">
+                    <option value="" disabled selected>Select an Indian State</option>
+                </select>
+                <button class="btn" onclick="checkLocationInput()">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="interface-4" class="container">
+        <div class="content">
+            <h2 id="lang-heading">Select preferred language:</h2>
+            <button class="btn" id="local-lang-btn" onclick="goToInterface(4, 5); changeLanguageToSelectedState()">Lang 1</button><br><br>
+            <button class="btn" onclick="goToInterface(4, 5); changeLanguage('English')">English</button>
+        </div>
+    </div>
+
+    <div id="interface-5" class="container interface-5">
+        <div class="content">
+            <h2 id="verify-heading">Enter your details for verification:</h2>
+            <form id="user-details-form">
+                <label id="label-name">NAME: <input type="text" required></label>
+                <label id="label-age">Age: <input type="number" required></label>
+                <label id="label-dob">DOB: <input type="date" required></label>
+                <label id="label-mobile">Mobile Number: <input type="tel" required></label>
+                <label id="label-email">Email: <input type="email" required></label>
+                <label id="label-aadhaar">Aadhaar Number: <input type="text" required></label>
+                <label id="label-gender">Gender: <input type="text" required></label>
+                <label id="label-photo">recent photo: <input type="file" required></label>
+                <label id="label-gov-id">Government ID: <input type="file" required></label>
+                <label id="label-address">Address: <textarea required></textarea></label>
+                <label id="label-experience">Experience: <textarea required></textarea></label>
+            </form>
+            <button class="btn center-btn" id="submit-btn" onclick="goToInterface(5, 6)">Submit</button>
+        </div>
+    </div>
+
+    <div id="interface-6" class="container">
+        <div class="content">
+            <h2 id="job-role-heading">Select job role:</h2>
+            <div class="job-list">
+                <button class="job-item" onclick="goToInterface(6, 7)">Local skill-based job 1</button>
+                <button class="job-item" onclick="goToInterface(6, 7)">Local skill-based job 2</button>
+                <button class="job-item" onclick="goToInterface(6, 7)">Local skill-based job 3</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="interface-7" class="container">
+        <div class="content">
+            <h2 id="available-jobs-heading">These are available Jobs for <span class="highlight">#selected</span>:</h2>
+            <div class="job-listing">
+                <div class="job-item">Job 1</div>
+                <div class="job-item">Job 2</div>
+            </div>
+            <div class="suggestions">
+                <h3 id="suggested-jobs-heading">Suggested jobs!</h3>
+                <p id="job-role-para">Job role</p>
+                <p id="other-jobs-para">Suggest Some Other job roles which are easy to work</p>
+            </div>
+            <div class="options">
+                <span onclick="selectWorkTime(this)">Online (8)</span>
+                <span onclick="selectWorkTime(this)">Part time</span>
+                <span onclick="selectWorkTime(this)">Full time offline</span>
+            </div>
+            <p id="expected-salary-para" class="expected-salary">Expected Salary: Range based on Average.</p>
+            <button class="btn cta" id="apply-btn" disabled onclick="goToInterface(7, 8)">Apply</button>
+        </div>
+    </div>
+
+    <div id="interface-8" class="container">
+        <div class="content">
+            <h2 id="job-details-heading" class="side-heading">Job details:</h2>
+            <div class="job-info">
+                <p>Job Title: [Job Title from Interface 7]</p>
+                <p>Company: [Company Name from Interface 7]</p>
+                <p id="branch-info">Branch: selected location</p>
+                <p>Location: [Location from Interface 7]</p>
+                <p id="startup-info">Startup Year: 2025</p>
+                <p>Description: [Job Description from Interface 7]</p>
+                <p id="hiring-info">Hiring For: Fresher/Experienced</p>
+                <p id="role-info">Role: As per selected</p>
+                <p>Salary Range: [Salary Range from Interface 7]</p>
+                <p id="verification-info">Verification: Verified by INDIAN government </p>
+            </div>
+            <div class="social-actions">
+                <button class="social-btn">
+                    <img src="https://images.vexels.com/media/users/3/208412/isolated/preview/8d8819db5a60fde9dc5811a2160a0ab8-phone-call-flat-icon.png" alt="Call">
+                    <span id="call-btn-text">Call</span>
+                </button>
+                <button class="social-btn">
+                    <img src="https://imgs.search.brave.com/KrV7BkE8OxY0tzCE5OB_TR0YbJrvjhxQKIYH7yqRqVA/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9sb2dv/cy13b3JsZC5uZXQv/d3AtY29udGVudC91/cGxvYWRzLzIwMjMv/MDMvbWFjT1MtTWVz/c2FnZXMtTG9nby0y/MDEyLTUwMHgyODEu/cG5n" alt="Message">
+                    <span id="message-btn-text">Message</span>
+                </button>
+                <button class="social-btn">
+                    <img src="https://cdn-icons-png.freepik.com/256/2496/2496112.png" alt="WhatsApp">
+                    <span id="whatsapp-btn-text">WhatsApp</span>
+                </button>
+                <button class="social-btn">
+                    <img src="https://img.icons8.com/material-rounded/24/000000/share.png" alt="Share">
+                    <span id="share-btn-text">Share</span>
+                </button>
+            </div>
+            <button class="btn center-btn" id="confirm-btn" onclick="goToInterface(8, 9)">Confirm!</button>
+        </div>
+    </div>
+
+    <div id="interface-9" class="container interface-9">
+        <div class="content">
+            <h2 id="application-details-heading">Application details:</h2>
+            <form>
+                <label id="app-label-name">Name: <input type="text" required></label>
+                <label id="app-label-dob">Date of birth: <input type="text" required></label>
+                <label id="app-label-phone">Phone number: <input type="text" required></label>
+                <label id="app-label-email">Email id: <input type="text" required></label>
+                <label id="app-label-address">Address: <input type="text" required></label>
+                <label id="app-label-experience">Experience: <textarea required></textarea></label>
+            </form>
+            <button class="btn center-btn" id="submit-application-btn" onclick="goToInterface(9, 10)">Submit application Form</button>
+        </div>
+    </div>
+
+    <div id="interface-10" class="container">
+        <div class="content">
+            <div class="message-box">
+                <p id="success-message">Applied successfully</p>
+                <p id="notification-message">You will be notified when you have been selected. All the best for your job! ✨</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const interfaces = [
+            'interface-1',
+            'interface-2',
+            'interface-3',
+            'interface-4',
+            'interface-5',
+            'interface-6',
+            'interface-7',
+            'interface-8',
+            'interface-9',
+            'interface-10'
+        ];
+        
+        const indianStates = [
+            "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", 
+            "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", 
+            "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", 
+            "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", 
+            "Uttar Pradesh", "Uttarakhand", "West Bengal"
+        ];
+
+        const languageData = {
+            'English': {
+                'welcome': 'Welcome TO "True Job"',
+                'lang_heading': 'Select preferred language:',
+                'verify_heading': 'Enter your details for verification:',
+                'local_lang_btn': 'Lang 1',
+                'job_role_heading': 'Select job role:',
+                'available_jobs_heading': 'These are available Jobs for #selected:',
+                'suggested_jobs_heading': 'Suggested jobs!',
+                'job_role_para': 'Job role',
+                'other_jobs_para': 'Suggest Some Other job roles which are easy to work',
+                'expected_salary_para': 'Expected Salary: Range based on Average.',
+                'apply_btn': 'Apply',
+                'job_details_heading': 'Job details:',
+                'branch_info': 'Branch: selected location',
+                'startup-info': 'Startup Year: 2025',
+                'hiring-info': 'Hiring For: Fresher/Experienced',
+                'role-info': 'Role: As per selected',
+                'verification-info': 'Verification: Verified by INDIAN government',
+                'call-btn-text': 'Call',
+                'message-btn-text': 'Message',
+                'whatsapp-btn-text': 'WhatsApp',
+                'share-btn-text': 'Share',
+                'confirm-btn': 'Confirm!',
+                'application_details_heading': 'Application details:',
+                'submit_application_btn': 'Submit application Form',
+                'success_message': 'Applied successfully',
+                'notification_message': 'You will be notified when you have been selected. All the best for your job! ✨',
+                'form_labels_5': {
+                    'name': 'NAME:',
+                    'age': 'Age:',
+                    'dob': 'DOB:',
+                    'mobile': 'Mobile Number:',
+                    'email': 'Email:',
+                    'aadhaar': 'Aadhaar Number:',
+                    'gender': 'Gender:',
+                    'photo': 'recent photo:',
+                    'gov_id': 'Government ID:',
+                    'address': 'Address:',
+                    'experience': 'Experience:'
+                },
+                'form_labels_9': {
+                    'name': 'Name:',
+                    'dob': 'Date of birth:',
+                    'phone': 'Phone number:',
+                    'email': 'Email id:',
+                    'address': 'Address:',
+                    'experience': 'Experience:'
+                }
+            },
+            'Telugu': {
+                'welcome': '"ట్రూ జాబ్"కు స్వాగతం',
+                'lang_heading': 'మీకు నచ్చిన భాషను ఎంచుకోండి:',
+                'verify_heading': 'ధృవీకరణ కోసం మీ వివరాలను నమోదు చేయండి:',
+                'local_lang_btn': 'తెలుగు',
+                'job_role_heading': 'ఉద్యోగ పాత్రను ఎంచుకోండి:',
+                'available_jobs_heading': 'వీటి కోసం అందుబాటులో ఉన్న ఉద్యోగాలు #ఎంపిక చేయబడింది:',
+                'suggested_jobs_heading': 'సూచించిన ఉద్యోగాలు!',
+                'job_role_para': 'ఉద్యోగ పాత్ర',
+                'other_jobs_para': 'పని చేయడానికి సులభంగా ఉండే ఇతర ఉద్యోగ పాత్రలను సూచించండి',
+                'expected_salary_para': 'ఆశించిన జీతం: సగటు ఆధారంగా పరిధి.',
+                'apply_btn': 'దరఖాస్తు చేయండి',
+                'job_details_heading': 'ఉద్యోగ వివరాలు:',
+                'branch_info': 'శాఖ: ఎంచుకున్న ప్రదేశం',
+                'startup-info': 'ప్రారంభించిన సంవత్సరం: 2025',
+                'hiring-info': 'వీరి కోసం నియామకం: ఫ్రెషర్/అనుభవజ్ఞులు',
+                'role-info': 'పాత్ర: ఎంచుకున్న ప్రకారం',
+                'verification-info': 'ధృవీకరణ: భారత ప్రభుత్వం ద్వారా ధృవీకరించబడింది',
+                'call-btn-text': 'కాల్ చేయండి',
+                'message-btn-text': 'సందేశం',
+                'whatsapp-btn-text': 'వాట్సాప్',
+                'share-btn-text': 'షేర్',
+                'confirm-btn': 'నిర్ధారించండి!',
+                'application_details_heading': 'దరఖాస్తు వివరాలు:',
+                'submit_application_btn': 'దరఖాస్తు ఫారమ్‌ను సమర్పించండి',
+                'success_message': 'విజయవంతంగా దరఖాస్తు చేయబడింది',
+                'notification_message': 'మీరు ఎంపికైనప్పుడు మీకు తెలియజేయబడుతుంది. మీ ఉద్యోగానికి శుభాకాంక్షలు! ✨',
+                'form_labels_5': {
+                    'name': 'పేరు:',
+                    'age': 'వయస్సు:',
+                    'dob': 'పుట్టిన తేదీ:',
+                    'mobile': 'మొబైల్ నంబర్:',
+                    'email': 'ఇమెయిల్:',
+                    'aadhaar': 'ఆధార్ నంబర్:',
+                    'gender': 'లింగం:',
+                    'photo': 'తాజా ఫోటో:',
+                    'gov_id': 'ప్రభుత్వ ఐడి:',
+                    'address': 'చిరునామా:',
+                    'experience': 'అనుభవం:'
+                },
+                'form_labels_9': {
+                    'name': 'పేరు:',
+                    'dob': 'పుట్టిన తేదీ:',
+                    'phone': 'ఫోన్ నంబర్:',
+                    'email': 'ఇమెయిల్ ఐడి:',
+                    'address': 'చిరునామా:',
+                    'experience': 'అనుభవం:'
+                }
+            },
+            'Tamil': {
+                'welcome': '"ட்ரூ ஜாப்"க்கு வருகை',
+                'lang_heading': 'விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும்:',
+                'verify_heading': 'சரிபார்ப்பதற்காக உங்கள் விவரங்களை உள்ளிடவும்:',
+                'local_lang_btn': 'தமிழ்',
+                'job_role_heading': 'வேலை வாய்ப்பை தேர்ந்தெடுக்கவும்:',
+                'available_jobs_heading': 'இதற்கான வேலைகள் உள்ளன #தேர்ந்தெடுக்கப்பட்டது:',
+                'suggested_jobs_heading': 'பரிந்துரைக்கப்பட்ட வேலைகள்!',
+                'job_role_para': 'வேலை வாய்ப்பு',
+                'other_jobs_para': 'பணியாற்ற எளிதான பிற வேலை வாய்ப்புகளை பரிந்துரைக்கவும்',
+                'expected_salary_para': 'எதிர்பார்ப்பு சம்பளம்: சராசரியை அடிப்படையாகக் கொண்டது.',
+                'apply_btn': 'விண்ணப்பிக்கவும்',
+                'job_details_heading': 'வேலை விவரங்கள்:',
+                'branch_info': 'கிளை: தேர்ந்தெடுக்கப்பட்ட இடம்',
+                'startup-info': 'துவக்கப்பட்ட ஆண்டு: 2025',
+                'hiring-info': 'தேர்ந்தெடுக்கப்படுவது: புதியவர்/அனுபவம் வாய்ந்தவர்',
+                'role-info': 'பங்கு: தேர்ந்தெடுக்கப்பட்டபடி',
+                'verification-info': 'சரிபார்ப்பு: இந்திய அரசால் சரிபார்க்கப்பட்டது',
+                'call-btn-text': 'அழைப்பு',
+                'message-btn-text': 'செய்தி',
+                'whatsapp-btn-text': 'வாட்ஸ்அப்',
+                'share-btn-text': 'பகிர்',
+                'confirm-btn': 'உறுதி செய்!',
+                'application_details_heading': 'விண்ணப்ப விவரங்கள்:',
+                'submit_application_btn': 'விண்ணப்ப படிவத்தை சமர்ப்பிக்கவும்',
+                'success_message': 'வெற்றிகரமாக விண்ணப்பிக்கப்பட்டது',
+                'notification_message': 'நீங்கள் தேர்ந்தெடுக்கப்படும் போது உங்களுக்கு அறிவிக்கப்படும். உங்கள் வேலைக்கு நல்வாழ்த்துக்கள்! ✨',
+                'form_labels_5': {
+                    'name': 'பெயர்:',
+                    'age': 'வயது:',
+                    'dob': 'பிறந்த தேதி:',
+                    'mobile': 'கைபேசி எண்:',
+                    'email': 'மின்னஞ்சல்:',
+                    'aadhaar': 'ஆதார் எண்:',
+                    'gender': 'பாலினம்:',
+                    'photo': 'சமீபத்திய புகைப்படம்:',
+                    'gov_id': 'அரசு அடையாள அட்டை:',
+                    'address': 'முகவரி:',
+                    'experience': 'அனுபவம்:'
+                },
+                'form_labels_9': {
+                    'name': 'பெயர்:',
+                    'dob': 'பிறந்த தேதி:',
+                    'phone': 'கைபேசி எண்:',
+                    'email': 'மின்னஞ்சல்:',
+                    'address': 'முகவரி:',
+                    'experience': 'அனுபவம்:'
+                }
+            }
+        };
+
+        let selectedState = '';
+
+        function showInterface(index) {
+            interfaces.forEach((id, i) => {
+                const element = document.getElementById(id);
+                if (i === index) {
+                    element.classList.add('active');
+                } else {
+                    element.classList.remove('active');
+                }
+            });
+        }
+
+        function goToInterface(fromIndex, toIndex) {
+            showInterface(toIndex - 1);
+        }
+
+        // Automatic transition for Interface 1
+        window.onload = function() {
+            populateStateDropdown();
+            showInterface(0); // Show interface 1 to start the animation
+            setTimeout(() => {
+                showInterface(1);
+            }, 4000); // 4 seconds
+        }
+
+        // Toggle sign-up/sign-in forms
+        function toggleForm(formId) {
+            const signupBtn = document.getElementById('signup-btn');
+            const signinBtn = document.getElementById('signin-btn');
+            const signupForm = document.getElementById('signup-form');
+            const signinForm = document.getElementById('signin-form');
+
+            if (formId === 'signup-form') {
+                signinBtn.style.display = 'none';
+                signupForm.classList.add('active');
+                signinForm.classList.remove('active');
+            } else if (formId === 'signin-form') {
+                signupBtn.style.display = 'none';
+                signinForm.classList.add('active');
+                signupForm.classList.remove('active');
+            }
+        }
+
+        // Select work time for Interface 7
+        let workTimeSelected = false;
+        function selectWorkTime(element) {
+            const options = document.querySelectorAll('.options span');
+            options.forEach(opt => opt.classList.remove('selected'));
+            element.classList.add('selected');
+            workTimeSelected = true;
+            document.getElementById('apply-btn').disabled = false;
+        }
+        
+        function populateStateDropdown() {
+            const select = document.getElementById('state-select');
+            indianStates.forEach(state => {
+                const option = document.createElement('option');
+                option.value = state;
+                option.textContent = state;
+                select.appendChild(option);
+            });
+        }
+
+        function checkLocationInput() {
+            const select = document.getElementById('state-select');
+            selectedState = select.value;
+            if (selectedState.trim() !== '') {
+                goToInterface(3, 4);
+                document.getElementById('local-lang-btn').textContent = selectedState;
+            } else {
+                alert('Please select a state.');
+            }
+        }
+
+        function getCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        alert(`Geolocation is not fully supported for this demo. Please select a state manually.`);
+                        goToInterface(3, 4);
+                    },
+                    (error) => {
+                        alert("Could not get your location. Please enter it manually.");
+                        console.error(error);
+                    }
+                );
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        function changeLanguageToSelectedState() {
+            if (selectedState === 'Andhra Pradesh') {
+                changeLanguage('Telugu');
+            } else if (selectedState === 'Tamil Nadu') {
+                changeLanguage('Tamil');
+            } else {
+                changeLanguage('English'); // Default to English for other states
+            }
+        }
+
+        function changeFormLabels(lang, interfaceNumber) {
+            const formLabels = languageData[lang][`form_labels_${interfaceNumber}`];
+            if (formLabels) {
+                for (const key in formLabels) {
+                    const labelElement = document.getElementById(`label-${key}`);
+                    if (labelElement) {
+                        const inputType = labelElement.querySelector('input, textarea').type;
+                        labelElement.innerHTML = `${formLabels[key]} <input type="${inputType}" required>`;
+                    }
+                    const appLabelElement = document.getElementById(`app-label-${key}`);
+                    if (appLabelElement) {
+                        const inputType = appLabelElement.querySelector('input, textarea').type;
+                        appLabelElement.innerHTML = `${formLabels[key]} <input type="${inputType}" required>`;
+                    }
+                }
+            }
+        }
+
+        function changeLanguage(lang) {
+            const content = languageData[lang];
+            if (content) {
+                document.querySelector('#interface-1 h1').innerHTML = content['welcome'].replace('"True Job"', '<span class="highlight">"True Job"</span>');
+                document.getElementById('lang-heading').textContent = content['lang_heading'];
+                document.getElementById('verify-heading').textContent = content['verify_heading'];
+                document.getElementById('local-lang-btn').textContent = content['local_lang_btn'];
+                document.getElementById('job-role-heading').textContent = content['job_role_heading'];
+                document.getElementById('available-jobs-heading').textContent = content['available_jobs_heading'];
+                document.getElementById('suggested-jobs-heading').textContent = content['suggested_jobs_heading'];
+                document.getElementById('job-role-para').textContent = content['job_role_para'];
+                document.getElementById('other-jobs-para').textContent = content['other_jobs_para'];
+                document.getElementById('expected-salary-para').textContent = content['expected_salary_para'];
+                document.getElementById('apply-btn').textContent = content['apply_btn'];
+                document.getElementById('job-details-heading').textContent = content['job_details_heading'];
+                document.getElementById('branch-info').textContent = content['branch_info'];
+                document.getElementById('startup-info').textContent = content['startup-info'];
+                document.getElementById('hiring-info').textContent = content['hiring-info'];
+                document.getElementById('role-info').textContent = content['role-info'];
+                document.getElementById('verification-info').textContent = content['verification-info'];
+                document.getElementById('call-btn-text').textContent = content['call-btn-text'];
+                document.getElementById('message-btn-text').textContent = content['message-btn-text'];
+                document.getElementById('whatsapp-btn-text').textContent = content['whatsapp-btn-text'];
+                document.getElementById('share-btn-text').textContent = content['share-btn-text'];
+                document.getElementById('confirm-btn').textContent = content['confirm-btn'];
+                document.getElementById('application-details-heading').textContent = content['application_details_heading'];
+                document.getElementById('submit-application-btn').textContent = content['submit_application_btn'];
+                document.getElementById('success-message').textContent = content['success_message'];
+                document.getElementById('notification-message').textContent = content['notification_message'];
+                changeFormLabels(lang, 5);
+                changeFormLabels(lang, 9);
+            }
+        }
+    </script>
+</body>
+</html>
